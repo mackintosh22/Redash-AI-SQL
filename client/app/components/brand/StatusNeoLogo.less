@@ -1,0 +1,47 @@
+.sn-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--sn-text);
+  text-decoration: none;
+
+  .sn-logo-text {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .sn-logo-word {
+    font-family: var(--sn-font-display);
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 0.16em;
+    color: var(--sn-text);
+  }
+
+  .sn-logo-accent {
+    color: var(--sn-accent-ink);
+  }
+
+  .sn-logo-subtitle {
+    margin-top: 3px;
+    font-size: 10px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--sn-text-muted);
+  }
+}
+
+.sn-mark {
+  flex: none;
+  overflow: visible;
+
+  .sn-mark-hex,
+  .sn-mark-n {
+    stroke: var(--sn-accent);
+  }
+
+  .sn-mark-dot {
+    fill: var(--sn-accent);
+  }
+}

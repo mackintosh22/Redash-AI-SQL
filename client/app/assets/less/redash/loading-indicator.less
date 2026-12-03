@@ -1,0 +1,72 @@
+.loading-indicator {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  transform: translate(-50%, -50%);
+  transition: opacity 150ms linear, transform 150ms linear;
+
+  .sn-loader {
+    overflow: visible;
+    filter: drop-shadow(0 0 10px rgba(255, 214, 10, 0.55));
+  }
+
+  .sn-loader-hex {
+    fill: none;
+    stroke: #ffd60a;
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+    stroke-dasharray: 120;
+    stroke-dashoffset: 120;
+    animation: sn-loader-draw 1.8s ease-in-out infinite;
+  }
+
+  .sn-loader-n {
+    fill: none;
+    stroke: #ffd60a;
+    stroke-width: 3.4;
+    stroke-linecap: square;
+    animation: sn-loader-pulse 1.8s ease-in-out infinite;
+  }
+
+  .sn-loader-text {
+    font-family: "Orbitron", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    color: var(--sn-text-muted, #85847a);
+  }
+}
+
+@keyframes sn-loader-draw {
+  0% {
+    stroke-dashoffset: 120;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sn-loader-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+// hide indicator when application has content
+#application-root:not(:empty) ~ .loading-indicator {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  pointer-events: none;
+
+  * {
+    animation: none !important;
+  }
+}

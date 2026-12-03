@@ -1,0 +1,59 @@
+@import (reference, less) "~@/assets/less/ant";
+
+.help-trigger {
+  font-size: 15px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.help-drawer {
+  .ant-drawer-body {
+    padding: 28px 28px 36px;
+  }
+
+  .help-drawer-menu {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 1;
+
+    .plain-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+  }
+
+  .help-article-title {
+    margin: 4px 36px 18px 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .help-article-section {
+    margin-bottom: 22px;
+
+    h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    p,
+    li {
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+  }
+}

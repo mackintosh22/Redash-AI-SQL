@@ -1,0 +1,32 @@
+.sn-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--sn-border-strong);
+  border-radius: 999px;
+  background: var(--sn-surface);
+  color: var(--sn-accent-ink);
+  font-family: var(--sn-font-body);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 200ms var(--sn-ease), box-shadow 200ms var(--sn-ease), transform 200ms var(--sn-ease);
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--sn-accent);
+    box-shadow: var(--sn-glow);
+    outline: none;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  .sn-theme-toggle-label {
+    color: var(--sn-text-2);
+  }
+}

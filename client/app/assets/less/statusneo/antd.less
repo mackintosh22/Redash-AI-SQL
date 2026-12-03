@@ -1,0 +1,952 @@
+// ---------------------------------------------------------------------------
+// StatusNeo overrides for Ant Design components
+// All colours come from the CSS variables defined in tokens.less so the
+// components follow the light / dark switch automatically.
+// ---------------------------------------------------------------------------
+
+// Buttons ------------------------------------------------------------------
+html body .ant-btn {
+  border-radius: var(--sn-radius-sm);
+  font-family: var(--sn-font-body);
+  font-weight: 600;
+  background: var(--sn-surface);
+  border-color: var(--sn-border-strong);
+  color: var(--sn-text);
+  text-shadow: none;
+  box-shadow: none;
+
+  &:hover,
+  &:focus {
+    background: var(--sn-surface-2);
+    border-color: var(--sn-accent);
+    color: var(--sn-accent-ink);
+  }
+
+  &:active {
+    border-color: var(--sn-accent-press);
+    color: var(--sn-accent-ink);
+  }
+
+  &[disabled],
+  &[disabled]:hover,
+  &[disabled]:focus {
+    background: var(--sn-surface-2);
+    border-color: var(--sn-border);
+    color: var(--sn-text-muted);
+    opacity: 0.6;
+  }
+}
+
+html body .ant-btn-primary {
+  background: var(--sn-accent);
+  border-color: var(--sn-accent);
+  color: var(--sn-on-accent);
+
+  &:hover,
+  &:focus {
+    background: var(--sn-accent-hover);
+    border-color: var(--sn-accent-hover);
+    color: var(--sn-on-accent);
+    box-shadow: var(--sn-glow);
+  }
+
+  &:active {
+    background: var(--sn-accent-press);
+    border-color: var(--sn-accent-press);
+    color: var(--sn-on-accent);
+  }
+
+  &[disabled],
+  &[disabled]:hover,
+  &[disabled]:focus {
+    background: var(--sn-accent);
+    border-color: var(--sn-accent);
+    color: var(--sn-on-accent);
+    opacity: 0.4;
+  }
+}
+
+html body .ant-btn-dangerous,
+html body .ant-btn-dangerous.ant-btn-primary {
+  background: transparent;
+  border-color: var(--sn-danger);
+  color: var(--sn-danger);
+
+  &:hover,
+  &:focus {
+    background: var(--sn-danger);
+    border-color: var(--sn-danger);
+    color: #fff;
+    box-shadow: none;
+  }
+}
+
+html body .ant-btn-link,
+html body .ant-btn-text {
+  background: transparent;
+  border-color: transparent;
+  color: var(--sn-accent-ink);
+
+  &:hover,
+  &:focus {
+    background: var(--sn-accent-soft);
+    border-color: transparent;
+    color: var(--sn-accent-ink);
+  }
+}
+
+html body .ant-btn-background-ghost {
+  background: transparent;
+  border-color: var(--sn-border-strong);
+  color: var(--sn-text);
+}
+
+// Inputs -------------------------------------------------------------------
+html body .ant-input,
+html body .ant-input-affix-wrapper,
+html body .ant-input-number,
+html body .ant-input-group-addon,
+html body .ant-picker,
+html body .ant-select:not(.ant-select-customize-input) .ant-select-selector {
+  background: var(--sn-surface-2);
+  border-color: var(--sn-border-strong);
+  border-radius: var(--sn-radius-sm);
+  color: var(--sn-text);
+  box-shadow: none;
+}
+
+html body .ant-input-number-input,
+html body .ant-picker-input > input,
+html body .ant-input-affix-wrapper > input.ant-input,
+html body .ant-select-selection-search-input {
+  background: transparent;
+  color: var(--sn-text);
+}
+
+html body .ant-input::placeholder,
+html body .ant-input-number-input::placeholder,
+html body .ant-picker-input > input::placeholder,
+html body .ant-select-selection-placeholder {
+  color: var(--sn-text-muted);
+}
+
+html body .ant-input:hover,
+html body .ant-input-affix-wrapper:hover,
+html body .ant-input-number:hover,
+html body .ant-picker:hover,
+html body .ant-select:not(.ant-select-disabled):hover .ant-select-selector {
+  border-color: var(--sn-accent-line);
+}
+
+html body .ant-input:focus,
+html body .ant-input-focused,
+html body .ant-input-affix-wrapper:focus,
+html body .ant-input-affix-wrapper-focused,
+html body .ant-input-number-focused,
+html body .ant-picker-focused,
+html body .ant-select-focused:not(.ant-select-disabled) .ant-select-selector {
+  border-color: var(--sn-accent);
+  box-shadow: 0 0 0 3px var(--sn-accent-soft);
+}
+
+html body .ant-input[disabled],
+html body .ant-input-disabled,
+html body .ant-input-number-disabled,
+html body .ant-select-disabled .ant-select-selector,
+html body .ant-picker-disabled {
+  background: var(--sn-surface-3);
+  color: var(--sn-text-muted);
+}
+
+html body .ant-input-number-handler-wrap {
+  background: var(--sn-surface-3);
+  border-color: var(--sn-border-strong);
+}
+
+html body .ant-input-number-handler {
+  border-color: var(--sn-border-strong);
+  color: var(--sn-text-2);
+}
+
+html body .ant-input-clear-icon,
+html body .ant-select-clear,
+html body .ant-select-arrow,
+html body .ant-picker-suffix,
+html body .ant-picker-clear {
+  background: transparent;
+  color: var(--sn-text-muted);
+}
+
+html body .ant-input-group-addon {
+  color: var(--sn-text-2);
+}
+
+// Select dropdown + AutoComplete ------------------------------------------------
+html body .ant-select-dropdown {
+  background: var(--sn-surface-2);
+  border: 1px solid var(--sn-border-strong);
+  border-radius: var(--sn-radius-sm);
+  box-shadow: var(--sn-shadow);
+}
+
+html body .ant-select-item {
+  color: var(--sn-text-2);
+}
+
+html body .ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+  background: var(--sn-accent-soft);
+  color: var(--sn-accent-ink);
+}
+
+html body .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background: var(--sn-accent-soft);
+  color: var(--sn-accent-ink);
+  font-weight: 700;
+}
+
+html body .ant-select-item-empty,
+html body .ant-select-item-group {
+  color: var(--sn-text-muted);
+}
+
+html body .ant-select-multiple .ant-select-selection-item {
+  background: var(--sn-surface-3);
+  border: 1px solid var(--sn-border-strong);
+  color: var(--sn-text);
+}
+
+html body .ant-select-multiple .ant-select-selection-item-remove {
+  color: var(--sn-text-muted);
+}
+
+// Date pickers ---------------------------------------------------------------
+html body .ant-picker-dropdown .ant-picker-panel-container {
+  background: var(--sn-surface-2);
+  border: 1px solid var(--sn-border-strong);
+  box-shadow: var(--sn-shadow);
+}
+
+html body .ant-picker-panel {
+  background: var(--sn-surface-2);
+  border-color: var(--sn-border);
+}
+
+html body .ant-picker-header,
+html body .ant-picker-header button,
+html body .ant-picker-content th,
+html body .ant-picker-cell {
+  color: var(--sn-text-2);
+}
+
+html body .ant-picker-header,
+html body .ant-picker-panel .ant-picker-footer,
+html body .ant-picker-time-panel-column:not(:first-child) {
+  border-color: var(--sn-border);
+}
+
+html body .ant-picker-cell-in-view {
+  color: var(--sn-text);
+}
+
+html body .ant-picker-cell:hover:not(.ant-picker-cell-in-view) .ant-picker-cell-inner,
+html body .ant-picker-cell:hover:not(.ant-picker-cell-selected):not(.ant-picker-cell-range-start):not(.ant-picker-cell-range-end):not(.ant-picker-cell-range-hover-start):not(.ant-picker-cell-range-hover-end) .ant-picker-cell-inner {
+  background: var(--sn-accent-soft);
+}
+
+html body .ant-picker-cell-selected .ant-picker-cell-inner,
+html body .ant-picker-cell-range-start .ant-picker-cell-inner,
+html body .ant-picker-cell-range-end .ant-picker-cell-inner {
+  background: var(--sn-accent);
+  color: var(--sn-on-accent);
+}
+
+html body .ant-picker-cell-in-range::before,
+html body .ant-picker-cell-range-start:not(.ant-picker-cell-range-start-single)::before,
+html body .ant-picker-cell-range-end:not(.ant-picker-cell-range-end-single)::before {
+  background: var(--sn-accent-soft);
+}
+
+html body .ant-picker-cell-today .ant-picker-cell-inner::before {
+  border-color: var(--sn-accent);
+}
+
+html body .ant-picker-cell-disabled {
+  color: var(--sn-text-muted);
+  opacity: 0.5;
+}
+
+html body .ant-picker-time-panel-cell-inner {
+  color: var(--sn-text-2);
+}
+
+html body .ant-picker-time-panel-cell-selected .ant-picker-time-panel-cell-inner {
+  background: var(--sn-accent-soft);
+  color: var(--sn-accent-ink);
+}
+
+html body .ant-picker-ok .ant-btn-primary {
+  color: var(--sn-on-accent);
+}
+
+html body .ant-picker-range .ant-picker-active-bar {
+  background: var(--sn-accent);
+}
+
+// Checkbox / Radio / Switch --------------------------------------------------
+html body .ant-checkbox-inner,
+html body .ant-radio-inner {
+  background: var(--sn-surface-2);
+  border-color: var(--sn-border-strong);
+}
+
+html body .ant-checkbox-wrapper:hover .ant-checkbox-inner,
+html body .ant-checkbox:hover .ant-checkbox-inner,
+html body .ant-radio-wrapper:hover .ant-radio-inner,
+html body .ant-radio:hover .ant-radio-inner {
+  border-color: var(--sn-accent);
+}
+
+html body .ant-checkbox-checked .ant-checkbox-inner,
+html body .ant-checkbox-indeterminate .ant-checkbox-inner {
+  background: var(--sn-accent);
+  border-color: var(--sn-accent);
+}
+
+html body .ant-checkbox-checked .ant-checkbox-inner::after {
+  border-color: var(--sn-on-accent);
+}
+
+html body .ant-checkbox-indeterminate .ant-checkbox-inner::after {
+  background: var(--sn-on-accent);
+}
+
+html body .ant-radio-checked .ant-radio-inner {
+  border-color: var(--sn-accent);
+}
+
+html body .ant-radio-inner::after {
+  background: var(--sn-accent);
+}
+
+html body .ant-radio-button-wrapper {
+  background: var(--sn-surface);
+  border-color: var(--sn-border-strong);
+  color: var(--sn-text-2);
+
+  &:hover {
+    color: var(--sn-accent-ink);
+  }
+
+  &::before {
+    background: var(--sn-border-strong);
+  }
+}
+
+html body .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
+  background: var(--sn-accent);
+  border-color: var(--sn-accent);
+  color: var(--sn-on-accent);
+
+  &:hover,
+  &:focus-within {
+    background: var(--sn-accent-hover);
+    border-color: var(--sn-accent-hover);
+    color: var(--sn-on-accent);
+  }
+}
+
+html body .ant-switch {
+  background: var(--sn-surface-3);
+  border: 1px solid var(--sn-border-strong);
+}
+
+html body .ant-switch-checked {
+  background: var(--sn-accent);
+  border-color: var(--sn-accent);
+}
+
+html body .ant-switch-handle::before {
+  background: var(--sn-text);
+}
+
+html body .ant-switch-checked .ant-switch-handle::before {
+  background: var(--sn-on-accent);
+}
+
+// Tables ---------------------------------------------------------------------
+html body .ant-table {
+  background: transparent;
+  color: var(--sn-text);
+  font-size: 14px;
+}
+
+html body .ant-table-thead > tr > th {
+  background: var(--sn-surface-2);
+  color: var(--sn-text-2);
+  border-bottom: 1px solid var(--sn-border-strong);
+  font-family: var(--sn-font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html body .ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--sn-border);
+  background: transparent;
+  color: var(--sn-text);
+}
+
+html body .ant-table-tbody > tr.ant-table-row:hover > td,
+html body .ant-table-tbody > tr.ant-table-row:focus > td,
+html body .ant-table-tbody > tr.ant-table-row:focus-within > td {
+  background: var(--sn-accent-soft);
+}
+
+html body .ant-table-placeholder .ant-table-cell,
+html body .ant-table-placeholder:hover > td {
+  background: transparent;
+  border-color: var(--sn-border);
+}
+
+html body .ant-table-column-sort {
+  background: transparent;
+}
+
+html body .ant-table-thead th.ant-table-column-has-sorters:hover {
+  background: var(--sn-surface-3);
+}
+
+html body .ant-table-column-sorter {
+  color: var(--sn-text-muted);
+}
+
+html body .ant-table-column-sorter-up.active,
+html body .ant-table-column-sorter-down.active {
+  color: var(--sn-accent-ink);
+}
+
+html body .ant-table-tbody > tr > td a {
+  color: var(--sn-accent-ink);
+}
+
+html body .ant-table-filter-trigger {
+  color: var(--sn-text-muted);
+}
+
+// Pagination -----------------------------------------------------------------
+html body .ant-pagination-item,
+html body .ant-pagination-prev .ant-pagination-item-link,
+html body .ant-pagination-next .ant-pagination-item-link {
+  background: var(--sn-surface);
+  border: 1px solid var(--sn-border);
+  border-radius: var(--sn-radius-sm);
+  color: var(--sn-text-2);
+}
+
+html body .ant-pagination-item a {
+  color: inherit;
+}
+
+html body .ant-pagination-item:hover,
+html body .ant-pagination-item:focus,
+html body .ant-pagination-prev:hover .ant-pagination-item-link,
+html body .ant-pagination-next:hover .ant-pagination-item-link {
+  background: var(--sn-surface-2);
+  border-color: var(--sn-accent);
+  color: var(--sn-accent-ink);
+}
+
+html body .ant-pagination-item-active,
+html body .ant-pagination-item-active:hover,
+html body .ant-pagination-item-active:focus {
+  background: var(--sn-accent);
+  border-color: var(--sn-accent);
+  color: var(--sn-on-accent);
+}
+
+html body .ant-pagination-item-active a {
+  color: var(--sn-on-accent);
+}
+
+html body .ant-pagination-jump-prev .ant-pagination-item-container .ant-pagination-item-link-icon,
+html body .ant-pagination-jump-next .ant-pagination-item-container .ant-pagination-item-link-icon {
+  color: var(--sn-accent-ink);
+}
+
+// Modals / drawers / popovers -----------------------------------------------------
+html body .ant-modal-mask,
+html body .ant-drawer-mask {
+  background: var(--sn-overlay);
+}
+
+html body .ant-modal-content,
+html body .ant-drawer-content {
+  background: var(--sn-surface);
+  border: 1px solid var(--sn-border-strong);
+  border-radius: var(--sn-radius-lg);
+  box-shadow: var(--sn-shadow), var(--sn-glow);
+  color: var(--sn-text);
+}
+
+html body .ant-drawer-content {
+  border-radius: 0;
+}
+
+html body .ant-modal-header,
+html body .ant-drawer-header {
+  background: transparent;
+  border-bottom: 1px solid var(--sn-border);
+  border-radius: var(--sn-radius-lg) var(--sn-radius-lg) 0 0;
+}
+
+html body .ant-modal-title,
+html body .ant-drawer-title {
+  color: var(--sn-text);
+  font-weight: 700;
+}
+
+html body .ant-modal-footer {
+  border-top: 1px solid var(--sn-border);
+}
+
+html body .ant-modal-close,
+html body .ant-drawer-close,
+html body .ant-modal-close-x {
+  color: var(--sn-text-muted);
+
+  &:hover {
+    color: var(--sn-accent-ink);
+  }
+}
+
+html body .ant-modal-confirm-title,
+html body .ant-modal-confirm-content {
+  color: var(--sn-text);
+}
+
+html body .ant-popover-inner,
+html body .ant-popover-inner-content {
+  background: var(--sn-surface-2);
+  color: var(--sn-text);
+}
+
+html body .ant-popover-inner {
+  border: 1px solid var(--sn-border-strong);
+  border-radius: var(--sn-radius);
+  box-shadow: var(--sn-shadow);
+}
+
+html body .ant-popover-title {
+  color: var(--sn-text);
+  border-color: var(--sn-border);
+}
+
+html body .ant-popover-arrow-content {
+  background: var(--sn-surface-2);
+  --antd-arrow-background-color: var(--sn-surface-2);
+}
+
+html body .ant-popover-message {
+  color: var(--sn-text);
+}
+
+html body .ant-tooltip-inner {
+  background: var(--sn-surface-3);
+  border: 1px solid var(--sn-border-strong);
+  border-radius: var(--sn-radius-sm);
+  color: var(--sn-text);
+}
+
+html body .ant-tooltip-arrow-content {
+  background: var(--sn-surface-3);
+  --antd-arrow-background-color: var(--sn-surface-3);
+}
+
+// Dropdowns & menus ---------------------------------------------------------------
+html body .ant-dropdown-menu,
+html body .ant-dropdown-menu-submenu .ant-dropdown-menu {
+  background: var(--sn-surface-2);
+  border: 1px solid var(--sn-border-strong);
+  border-radius: var(--sn-radius);
+  box-shadow: var(--sn-shadow);
+}
+
+html body .ant-dropdown-menu-item,
+html body .ant-dropdown-menu-submenu-title {
+  color: var(--sn-text-2);
+
+  a,
+  .plain-button {
+    color: inherit;
+  }
+
+  &:hover,
+  &:focus,
+  &:focus-within {
+    background: var(--sn-accent-soft);
+    color: var(--sn-accent-ink);
+  }
+}
+
+html body .ant-dropdown-menu-item-divider {
+  background: var(--sn-border);
+}
+
+html body .ant-dropdown-menu-item-disabled {
+  color: var(--sn-text-muted);
+  opacity: 0.55;
+}
+
+html body .ant-menu {
+  background: transparent;
+  color: var(--sn-text-2);
+}
+
+html body .ant-menu-horizontal {
+  border-bottom: 1px solid var(--sn-border);
+}
+
+html body .ant-menu-horizontal > .ant-menu-item a,
+html body .ant-menu-item a {
+  color: var(--sn-text-2);
+}
+
+html body .ant-menu-item:hover,
+html body .ant-menu-item-active,
+html body .ant-menu-submenu-active > .ant-menu-submenu-title,
+html body .ant-menu-horizontal > .ant-menu-item:hover,
+html body .ant-menu-horizontal > .ant-menu-item-active {
+  color: var(--sn-accent-ink);
+}
+
+html body .ant-menu-item-selected,
+html body .ant-menu-item-selected a,
+html body .ant-menu-horizontal > .ant-menu-item-selected,
+html body .ant-menu-horizontal > .ant-menu-item-selected a {
+  color: var(--sn-accent-ink);
+}
+
+html body .ant-menu-inline .ant-menu-item-selected,
+html body .ant-menu-vertical .ant-menu-item-selected {
+  background: var(--sn-accent-soft);
+}
+
+html body .ant-menu-item::after,
+html body .ant-menu-horizontal > .ant-menu-item-selected::after,
+html body .ant-menu-horizontal > .ant-menu-item:hover::after {
+  border-color: var(--sn-accent);
+}
+
+html body .ant-menu-item-divider {
+  background: var(--sn-border);
+}
+
+html body .ant-menu-submenu-popup > .ant-menu,
+html body .ant-menu-sub,
+html body .ant-menu-vertical .ant-menu-sub {
+  background: var(--sn-surface-2);
+}
+
+// Tabs -------------------------------------------------------------------------------
+html body .ant-tabs {
+  color: var(--sn-text);
+}
+
+html body .ant-tabs-tab {
+  color: var(--sn-text-2);
+
+  &:hover {
+    color: var(--sn-accent-ink);
+  }
+}
+
+html body .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--sn-accent-ink);
+  text-shadow: none;
+}
+
+html body .ant-tabs-ink-bar {
+  background: var(--sn-accent);
+}
+
+html body .ant-tabs-top > .ant-tabs-nav::before,
+html body .ant-tabs-bottom > .ant-tabs-nav::before,
+html body .ant-tabs-top > div > .ant-tabs-nav::before {
+  border-color: var(--sn-border);
+}
+
+html body .ant-tabs-card > .ant-tabs-nav .ant-tabs-tab {
+  background: var(--sn-surface-2);
+  border-color: var(--sn-border);
+}
+
+html body .ant-tabs-card > .ant-tabs-nav .ant-tabs-tab-active {
+  background: var(--sn-surface);
+}
+
+// Tags, badges, alerts, cards --------------------------------------------------
+html body .ant-tag {
+  background: var(--sn-surface-3);
+  border-color: var(--sn-border-strong);
+  border-radius: 999px;
+  color: var(--sn-text-2);
+}
+
+html body .ant-tag-blue,
+html body .ant-tag-processing,
+html body .ant-tag-geekblue,
+html body .ant-tag-cyan {
+  background: var(--sn-accent-soft);
+  border-color: var(--sn-accent-line);
+  color: var(--sn-accent-ink);
+}
+
+html body .ant-tag-success,
+html body .ant-tag-green {
+  background: transparent;
+  border-color: var(--sn-success);
+  color: var(--sn-success);
+}
+
+html body .ant-tag-error,
+html body .ant-tag-red {
+  background: transparent;
+  border-color: var(--sn-danger);
+  color: var(--sn-danger);
+}
+
+html body .ant-tag-warning,
+html body .ant-tag-orange,
+html body .ant-tag-gold {
+  background: transparent;
+  border-color: var(--sn-warning);
+  color: var(--sn-warning);
+}
+
+html body .ant-badge-count {
+  background: var(--sn-accent);
+  box-shadow: 0 0 0 1px var(--sn-bg);
+  color: var(--sn-on-accent);
+}
+
+html body .ant-badge-status-text {
+  color: var(--sn-text-2);
+}
+
+html body .ant-alert {
+  background: var(--sn-surface-2);
+  border: 1px solid var(--sn-border-strong);
+  border-radius: var(--sn-radius-sm);
+  color: var(--sn-text);
+}
+
+html body .ant-alert-message,
+html body .ant-alert-description {
+  color: var(--sn-text);
+}
+
+html body .ant-alert-info {
+  border-color: var(--sn-info);
+}
+
+html body .ant-alert-success {
+  border-color: var(--sn-success);
+}
+
+html body .ant-alert-warning {
+  border-color: var(--sn-warning);
+}
+
+html body .ant-alert-error {
+  border-color: var(--sn-danger);
+}
+
+html body .ant-card {
+  background: var(--sn-surface);
+  border-color: var(--sn-border);
+  border-radius: var(--sn-radius);
+  color: var(--sn-text);
+}
+
+html body .ant-card-head {
+  background: transparent;
+  border-color: var(--sn-border);
+  color: var(--sn-text);
+}
+
+html body .ant-card-bordered {
+  border: 1px solid var(--sn-border);
+}
+
+// Lists / collapse / steps / misc ---------------------------------------------------
+html body .ant-list {
+  color: var(--sn-text);
+}
+
+html body .ant-list-item {
+  border-color: var(--sn-border);
+  color: var(--sn-text);
+}
+
+html body .ant-list-bordered {
+  border-color: var(--sn-border);
+}
+
+html body .ant-list-split .ant-list-item {
+  border-bottom-color: var(--sn-border);
+}
+
+html body .ant-collapse {
+  background: var(--sn-surface);
+  border-color: var(--sn-border);
+  color: var(--sn-text);
+}
+
+html body .ant-collapse > .ant-collapse-item {
+  border-color: var(--sn-border);
+}
+
+html body .ant-collapse > .ant-collapse-item > .ant-collapse-header {
+  color: var(--sn-text);
+}
+
+html body .ant-collapse-content {
+  background: var(--sn-surface);
+  border-color: var(--sn-border);
+  color: var(--sn-text);
+}
+
+html body .ant-steps-item-title,
+html body .ant-steps-item-description {
+  color: var(--sn-text-2);
+}
+
+html body .ant-steps-item-process .ant-steps-item-icon {
+  background: var(--sn-accent);
+  border-color: var(--sn-accent);
+}
+
+html body .ant-steps-item-process .ant-steps-item-icon > .ant-steps-icon {
+  color: var(--sn-on-accent);
+}
+
+html body .ant-divider {
+  border-color: var(--sn-border);
+  color: var(--sn-text-2);
+}
+
+html body .ant-divider-inner-text {
+  color: var(--sn-text-2);
+}
+
+html body .ant-empty-description,
+html body .ant-empty-normal {
+  color: var(--sn-text-muted);
+}
+
+html body .ant-spin-dot-item {
+  background: var(--sn-accent);
+}
+
+html body .ant-spin {
+  color: var(--sn-accent);
+}
+
+html body .ant-progress-bg {
+  background: var(--sn-accent);
+}
+
+html body .ant-progress-inner {
+  background: var(--sn-surface-3);
+}
+
+html body .ant-progress-text {
+  color: var(--sn-text-2);
+}
+
+html body .ant-skeleton-content .ant-skeleton-title,
+html body .ant-skeleton-content .ant-skeleton-paragraph > li,
+html body .ant-skeleton-avatar {
+  background: linear-gradient(90deg, var(--sn-surface-2) 25%, var(--sn-surface-3) 37%, var(--sn-surface-2) 63%);
+  background-size: 400% 100%;
+}
+
+html body .ant-descriptions-item-label,
+html body .ant-descriptions-item-content {
+  color: var(--sn-text);
+}
+
+html body .ant-descriptions-bordered .ant-descriptions-item-label {
+  background: var(--sn-surface-2);
+}
+
+html body .ant-descriptions-bordered .ant-descriptions-view,
+html body .ant-descriptions-bordered .ant-descriptions-item-label,
+html body .ant-descriptions-bordered .ant-descriptions-item-content {
+  border-color: var(--sn-border);
+}
+
+html body .ant-typography,
+html body .ant-typography h1,
+html body .ant-typography h2,
+html body .ant-typography h3 {
+  color: var(--sn-text);
+}
+
+html body .ant-typography.ant-typography-secondary {
+  color: var(--sn-text-muted);
+}
+
+html body .ant-typography a {
+  color: var(--sn-accent-ink);
+}
+
+// Forms -------------------------------------------------------------------------------
+html body .ant-form-item-label > label {
+  color: var(--sn-text-2);
+  font-weight: 600;
+}
+
+html body .ant-form-item-explain,
+html body .ant-form-item-extra {
+  color: var(--sn-text-muted);
+}
+
+html body .ant-form-item-explain-error {
+  color: var(--sn-danger);
+}
+
+html body .ant-form-item-has-error .ant-input,
+html body .ant-form-item-has-error .ant-input-affix-wrapper,
+html body .ant-form-item-has-error .ant-select:not(.ant-select-disabled) .ant-select-selector {
+  border-color: var(--sn-danger);
+}
+
+html body .ant-form-item-has-success .ant-form-item-children-icon svg {
+  background: transparent;
+}
+
+html body .ant-upload.ant-upload-drag {
+  background: var(--sn-surface-2);
+  border-color: var(--sn-border-strong);
+}
+
+// Notifications / messages ----------------------------------------------------------
+html body .ant-notification-notice,
+html body .ant-message-notice-content {
+  background: var(--sn-surface-2);
+  border: 1px solid var(--sn-border-strong);
+  border-radius: var(--sn-radius);
+  box-shadow: var(--sn-shadow);
+  color: var(--sn-text);
+}
+
+html body .ant-notification-notice-message,
+html body .ant-notification-notice-description {
+  color: var(--sn-text);
+}
+
+html body .ant-notification-notice-close {
+  color: var(--sn-text-muted);
+}

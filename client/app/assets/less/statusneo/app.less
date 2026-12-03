@@ -1,0 +1,928 @@
+// ---------------------------------------------------------------------------
+// StatusNeo styling for the Redash specific screens
+// ---------------------------------------------------------------------------
+
+// Overrides the stock rule that removes every focus outline
+*:focus-visible {
+  outline: 2px solid var(--sn-accent) !important;
+  outline-offset: 2px;
+}
+
+body,
+body #application-root {
+  background: var(--sn-bg);
+  color: var(--sn-text);
+}
+
+// Application shell -------------------------------------------------------------
+body .desktop-navbar,
+body .mobile-navbar {
+  background: var(--sn-bg-soft);
+  border-right: 1px solid var(--sn-border);
+}
+
+body .mobile-navbar {
+  border-right: 0;
+  border-bottom: 1px solid var(--sn-border);
+  box-shadow: none;
+
+  .mobile-navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+body .desktop-navbar {
+  width: 88px;
+
+  .desktop-navbar-logo {
+    a {
+      display: inline-flex;
+    }
+
+    .sn-mark {
+      filter: drop-shadow(0 0 8px rgba(255, 214, 10, 0.4));
+      transition: transform 300ms var(--sn-ease);
+    }
+
+    a:hover .sn-mark {
+      transform: rotate(60deg) scale(1.06);
+    }
+  }
+
+  .ant-menu {
+    background: transparent;
+
+    .ant-menu-item,
+    .ant-menu-submenu {
+      color: var(--sn-text-2);
+
+      &.navbar-active-item {
+        box-shadow: inset 3px 0 0 var(--sn-accent);
+        background: var(--sn-accent-soft);
+
+        .anticon,
+        .desktop-navbar-label {
+          color: var(--sn-accent-ink);
+        }
+      }
+
+      &.ant-menu-submenu-open,
+      &.ant-menu-submenu-active,
+      &:hover,
+      &:active,
+      &:focus,
+      &:focus-within {
+        color: var(--sn-accent-ink);
+        background: var(--sn-accent-soft);
+      }
+    }
+
+    .desktop-navbar-theme {
+      cursor: default;
+
+      .sn-theme-toggle {
+        width: 34px;
+        min-width: 34px;
+        height: 34px;
+        padding: 0;
+      }
+    }
+  }
+
+  .desktop-navbar-profile-menu .profile__image_thumb {
+    border: 2px solid var(--sn-accent);
+  }
+}
+
+body .desktop-navbar-submenu .ant-menu,
+body .mobile-navbar-menu.ant-menu,
+body .mobile-navbar-menu .ant-dropdown-menu-item {
+  background: var(--sn-surface-2);
+  border: 1px solid var(--sn-border-strong);
+}
+
+body .desktop-navbar-submenu .ant-menu .ant-menu-item,
+body .mobile-navbar-menu .ant-dropdown-menu-item {
+  color: var(--sn-text-2);
+
+  &:hover,
+  &:focus {
+    color: var(--sn-accent-ink);
+    background: var(--sn-accent-soft);
+  }
+
+  &.version-info {
+    color: var(--sn-text-muted);
+  }
+}
+
+body .desktop-navbar-submenu .ant-menu .ant-menu-item-divider,
+body .mobile-navbar-menu .ant-dropdown-menu-item-divider {
+  background: var(--sn-border);
+}
+
+body .application-layout-content {
+  background: var(--sn-bg);
+}
+
+// Page headers, containers, lists --------------------------------------------------
+.page-header-wrapper {
+  background: transparent;
+  border-bottom: 1px solid var(--sn-border);
+
+  h3,
+  h3 a,
+  .page-title {
+    color: var(--sn-text);
+    font-family: var(--sn-font-display);
+    letter-spacing: 0.03em;
+  }
+}
+
+.container {
+  color: var(--sn-text);
+}
+
+.bg-white,
+.p-15.bg-white,
+.card,
+.tile,
+.t-body,
+.t-header {
+  background: var(--sn-surface);
+  border-color: var(--sn-border);
+  color: var(--sn-text);
+}
+
+.tile {
+  border: 1px solid var(--sn-border);
+  border-radius: var(--sn-radius);
+  box-shadow: none;
+}
+
+.list-group-item {
+  background: var(--sn-surface);
+  border-color: var(--sn-border);
+
+  &:hover,
+  &.active {
+    background: var(--sn-accent-soft);
+  }
+}
+
+.items-list-wrapper,
+.cards-list,
+.content-with-sidebar,
+.layout-with-sidebar {
+  color: var(--sn-text);
+}
+
+.sidebar-menu,
+.sidebar-menu .list-group-item,
+.sidebar {
+  background: transparent;
+}
+
+.preview-card,
+.card-wrapper {
+  background: var(--sn-surface);
+  border: 1px solid var(--sn-border);
+  border-radius: var(--sn-radius);
+  color: var(--sn-text);
+}
+
+// Home / empty states ---------------------------------------------------------------
+.home-page,
+.empty-state {
+  color: var(--sn-text);
+
+  h2,
+  h3 {
+    font-family: var(--sn-font-display);
+  }
+
+  .empty-state__summary,
+  .empty-state__steps li {
+    color: var(--sn-text-2);
+  }
+}
+
+.empty-state__steps li.done {
+  color: var(--sn-text-muted);
+}
+
+// Query editor ----------------------------------------------------------------------
+.query-page-wrapper,
+.query-editor-wrapper,
+.editor__left,
+.editor__right,
+.query-fullscreen {
+  background: var(--sn-bg);
+  color: var(--sn-text);
+}
+
+.ace_editor,
+.ace-tm {
+  background: var(--sn-code-bg) !important;
+  color: var(--sn-text) !important;
+  font-family: var(--sn-font-mono) !important;
+  border: 1px solid var(--sn-border);
+  border-radius: var(--sn-radius-sm);
+
+  .ace_gutter {
+    background: var(--sn-surface-2);
+    color: var(--sn-text-muted);
+  }
+
+  .ace_gutter-active-line,
+  .ace_marker-layer .ace_active-line {
+    background: var(--sn-accent-soft);
+  }
+
+  .ace_cursor {
+    color: var(--sn-accent);
+  }
+
+  .ace_marker-layer .ace_selection {
+    background: var(--sn-selection);
+  }
+
+  .ace_print-margin {
+    background: var(--sn-border);
+  }
+
+  .ace_keyword {
+    color: var(--sn-accent-ink);
+    font-weight: 700;
+  }
+
+  .ace_string {
+    color: var(--sn-success);
+  }
+
+  .ace_constant,
+  .ace_numeric {
+    color: var(--sn-info);
+  }
+
+  .ace_comment {
+    color: var(--sn-text-muted);
+  }
+
+  .ace_identifier,
+  .ace_text-layer {
+    color: var(--sn-text);
+  }
+}
+
+.ace_editor.ace_autocomplete,
+.ace_tooltip {
+  background: var(--sn-surface-2) !important;
+  border: 1px solid var(--sn-border-strong);
+  color: var(--sn-text) !important;
+
+  .ace_line-hover {
+    background: var(--sn-accent-soft);
+    border-color: var(--sn-accent-line);
+  }
+
+  .ace_marker-layer .ace_active-line {
+    background: var(--sn-accent-soft);
+  }
+}
+
+.schema-container,
+.schema-browser,
+.schema-control,
+.schema-browser .schema-list-item {
+  background: transparent;
+  color: var(--sn-text-2);
+}
+
+.query-metadata,
+.query-results-footer,
+.query-results-toolbar,
+.query-execution-status,
+.query-editor-controls {
+  background: var(--sn-surface);
+  border-color: var(--sn-border);
+  color: var(--sn-text-2);
+}
+
+.editor__control,
+.query-editor-controls-wrapper {
+  background: var(--sn-surface);
+  border-color: var(--sn-border);
+}
+
+.resizable-component .resizable-handle,
+.editor__left__data-source-selector {
+  background: var(--sn-border);
+}
+
+// Dashboards and widgets ----------------------------------------------------------------
+.dashboard-page,
+.dashboard-wrapper,
+.public-dashboard-page {
+  background: var(--sn-bg);
+  color: var(--sn-text);
+}
+
+.widget-wrapper,
+.dashboard-widget-wrapper .tile,
+.visualization-widget,
+.textbox,
+.query-link {
+  background: var(--sn-surface);
+  border: 1px solid var(--sn-border);
+  border-radius: var(--sn-radius);
+  color: var(--sn-text);
+}
+
+.widget-wrapper:hover {
+  border-color: var(--sn-accent-line);
+}
+
+.visualization-renderer,
+.t-body.body-row-component,
+.table-visualization-container,
+.query-results-table {
+  background: transparent;
+  color: var(--sn-text);
+}
+
+.public-dashboard-page #footer {
+  color: var(--sn-text-muted);
+  text-align: center;
+}
+
+// Tables inside visualizations -------------------------------------------------------------
+.table-visualization-container,
+.ant-table-wrapper,
+.t-body {
+  th {
+    background: var(--sn-surface-2);
+    color: var(--sn-text-2);
+  }
+}
+
+// Tags and filters --------------------------------------------------------------------------
+.tags-list .label,
+.tags-control .ant-tag {
+  background: var(--sn-accent-soft);
+  border: 1px solid var(--sn-accent-line);
+  color: var(--sn-accent-ink);
+}
+
+// Misc ---------------------------------------------------------------------------------------
+.profile__image,
+.profile__image_thumb {
+  border-radius: 50%;
+}
+
+.modal-header-desc,
+.text-muted,
+small {
+  color: var(--sn-text-muted);
+}
+
+.help-drawer .ant-drawer-body,
+.help-drawer .help-article {
+  color: var(--sn-text);
+}
+
+.help-drawer .help-article-section h4 {
+  color: var(--sn-accent-ink);
+}
+
+.plain-button {
+  color: inherit;
+}
+
+.embed-heading-mark {
+  margin-right: 8px;
+  vertical-align: text-bottom;
+}
+
+.version-info {
+  color: var(--sn-text-muted);
+}
+
+// ---------------------------------------------------------------------------
+// Overrides for stock rules that force light colours with !important
+// ---------------------------------------------------------------------------
+html body .bg-white,
+html body .bg-white-bg {
+  background-color: var(--sn-surface) !important;
+  color: var(--sn-text);
+}
+
+html body .c-black,
+html body .c-black-text {
+  color: var(--sn-text) !important;
+}
+
+html body .c-gray,
+html body .c-bluegray {
+  color: var(--sn-text-muted) !important;
+}
+
+html body .bg-gray,
+html body .bg-bluegray {
+  background-color: var(--sn-surface-3) !important;
+}
+
+html body .table-hover > tbody > tr:hover {
+  background-color: var(--sn-accent-soft) !important;
+}
+
+html body .table:not(.table-striped) > thead > tr > th {
+  background-color: var(--sn-surface-2) !important;
+}
+
+html body .ace_editor.ace-tm {
+  .ace_gutter {
+    background: var(--sn-surface-2) !important;
+  }
+
+  .ace_gutter-active-line {
+    background-color: var(--sn-accent-soft) !important;
+  }
+
+  .ace_marker-layer .ace_active-line {
+    background: var(--sn-accent-soft) !important;
+  }
+
+  .ace_support.ace_function,
+  .ace_storage,
+  .ace_keyword {
+    color: var(--sn-accent-ink);
+  }
+}
+
+html body .ace_editor.ace_autocomplete .ace_completion-highlight {
+  background: var(--sn-accent-soft);
+  color: var(--sn-accent-ink);
+}
+
+html body .list-group-item.inactive {
+  background-color: var(--sn-surface-2) !important;
+}
+
+// Empty state ----------------------------------------------------------------------
+html body .empty-state .empty-state__summary {
+  background: var(--sn-accent-soft);
+  border-radius: var(--sn-radius) 0 0 var(--sn-radius);
+
+  h2 i {
+    color: var(--sn-accent-ink);
+  }
+}
+
+html body .empty-state .empty-state__steps li {
+  color: var(--sn-text);
+}
+
+html body .empty-state .empty-state__steps li a {
+  color: var(--sn-accent-ink);
+}
+
+// Dashboard header + widget titles ---------------------------------------------------------
+html body .dashboard-header,
+html body .dashboard-header .dashboard-header-wrapper {
+  background: var(--sn-bg);
+  border-bottom: 1px solid var(--sn-border);
+  color: var(--sn-text);
+}
+
+html body .dashboard-header h3,
+html body .dashboard-header .page-title {
+  color: var(--sn-text);
+}
+
+html body .visualization-name,
+html body .widget-wrapper .body-row .t-header,
+html body .widget-wrapper .t-header h5,
+html body .widget-wrapper .t-header a {
+  color: var(--sn-text);
+}
+
+html body .widget-wrapper .t-header .th-title p,
+html body .widget-wrapper .t-header .th-title p a,
+html body .widget-wrapper p.flex-fill {
+  color: var(--sn-text) !important;
+}
+
+// Cards for data sources / destinations ---------------------------------------------------
+html body .visual-card {
+  background: var(--sn-surface);
+  border: 1px solid var(--sn-border);
+  border-radius: var(--sn-radius);
+  color: var(--sn-text);
+
+  &:hover {
+    border-color: var(--sn-accent);
+    box-shadow: var(--sn-glow);
+  }
+
+  h3,
+  .visual-card-title {
+    color: var(--sn-text);
+  }
+}
+
+// Logos of third party databases stay readable on dark surfaces
+html body .visual-card img,
+html body .list-group-item img[src*="db-logos"],
+html body .data-source-logo {
+  background: #fff;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+// Query page ---------------------------------------------------------------------------------
+html body .query-page-wrapper .content,
+html body .query-page-wrapper .editor,
+html body .query-page-wrapper .row.editor {
+  background: var(--sn-bg);
+}
+
+html body .react-resizable-handle,
+html body .resizable-component .react-resizable-handle {
+  background: var(--sn-border);
+}
+
+html body .ant-tabs-tab,
+html body .ant-tabs-tab.ant-tabs-tab-active,
+html body .ant-tabs-tabpane,
+html body .ant-tabs-content-holder {
+  background: transparent;
+}
+
+html body .ant-steps-item-title {
+  color: var(--sn-text) !important;
+}
+
+html body .ant-steps-item-finish .ant-steps-item-icon {
+  background: var(--sn-accent-soft);
+  border-color: var(--sn-accent);
+}
+
+html body .badge {
+  background: var(--sn-accent);
+  color: var(--sn-on-accent);
+}
+
+// Sidebar theme switch and help buttons -----------------------------------------------------
+body .desktop-navbar .ant-menu-item.desktop-navbar-theme {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  padding: 10px 0;
+  line-height: 1.2;
+
+  .sn-theme-toggle {
+    flex: none;
+  }
+
+  .desktop-navbar-label {
+    margin-top: 6px;
+  }
+}
+
+body .desktop-navbar .ant-menu-item .help-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+// Page level text that stock styles set to dark grey ---------------------------------------
+html body .page-header-wrapper h3,
+html body .page-header-wrapper .page-title,
+html body .page-header-wrapper h3 a,
+html body .profile__h3,
+html body .profile h5 {
+  color: var(--sn-text);
+}
+
+html body .dashboard-header .dashboard-title,
+html body .page-title,
+html body .query-title,
+html body .query-name {
+  color: var(--sn-text);
+}
+
+html body .table-main-title,
+html body a.table-main-title {
+  color: var(--sn-accent-ink);
+}
+
+html body .table > tbody > tr > td a,
+html body .ant-table a.table-main-title,
+html body .label-tag {
+  color: var(--sn-accent-ink);
+}
+
+// ---------------------------------------------------------------------------
+// Second pass: tables, tab panes, resize handles and menu selection
+// ---------------------------------------------------------------------------
+html body .ant-table table,
+html body .ant-table-container,
+html body .ant-table-content,
+html body .ant-table-tbody > tr.ant-table-row,
+html body .ant-table-tbody > tr > td.ant-table-cell,
+html body .table-responsive,
+html body .table-responsive table {
+  background: transparent;
+  color: var(--sn-text);
+}
+
+html body .ant-table-tbody > tr.ant-table-row:hover > td.ant-table-cell {
+  background: var(--sn-accent-soft);
+}
+
+html body .ant-table-tbody > tr > td.ant-table-cell,
+html body .ant-table-tbody > tr > td.ant-table-cell span,
+html body .ant-table-tbody > tr > td.ant-table-cell .text-muted {
+  color: var(--sn-text-2);
+}
+
+html body .ant-tabs .ant-tabs-tabpane,
+html body .ant-tabs-card .ant-tabs-tabpane {
+  background: var(--sn-surface);
+  color: var(--sn-text);
+}
+
+html body .ant-tabs-card > .ant-tabs-nav .ant-tabs-tab,
+html body .ant-tabs-card > div > .ant-tabs-nav .ant-tabs-tab {
+  background: var(--sn-surface-2);
+  border-color: var(--sn-border);
+  color: var(--sn-text-2);
+}
+
+html body .ant-tabs-card > .ant-tabs-nav .ant-tabs-tab-active,
+html body .ant-tabs-card > div > .ant-tabs-nav .ant-tabs-tab-active {
+  background: var(--sn-surface);
+  border-bottom-color: var(--sn-surface);
+}
+
+html body span.react-resizable-handle,
+html body .react-resizable-handle-vertical,
+html body .react-resizable-handle-horizontal {
+  background: var(--sn-surface-3) !important;
+}
+
+html body .resizable-component,
+html body nav.resizable-component {
+  border-color: var(--sn-border) !important;
+}
+
+html body .query-results-empty-state,
+html body .empty-state-content,
+html body .empty-state-content h3,
+html body .empty-state-content p,
+html body .empty-state-content .empty-state-content__title {
+  color: var(--sn-text);
+}
+
+html body .ant-menu .ant-menu-item-selected,
+html body .ant-menu-light .ant-menu-item-selected,
+html body .ant-menu-inline .ant-menu-item-selected,
+html body .ant-menu-vertical .ant-menu-item-selected {
+  background: var(--sn-accent-soft) !important;
+  color: var(--sn-accent-ink);
+}
+
+html body .ant-menu-light .ant-menu-item:hover,
+html body .ant-menu-light .ant-menu-item-active {
+  color: var(--sn-accent-ink);
+}
+
+html body .visualization-name,
+html body .flex-fill.f-500,
+html body span.flex-fill {
+  color: var(--sn-text);
+}
+
+html body .alert-query-link,
+html body .help-trigger,
+html body .help-trigger i {
+  color: var(--sn-accent-ink);
+}
+
+html body .badge {
+  background: var(--sn-accent);
+  color: var(--sn-on-accent);
+}
+
+html body .ant-input-affix-wrapper > .ant-input {
+  box-shadow: none;
+}
+
+html body .ant-modal .ant-input:focus,
+html body .ant-modal .ant-input-affix-wrapper-focused {
+  outline: none !important;
+}
+
+// ---------------------------------------------------------------------------
+// Third pass: resize handles and SQL editor token colours
+// ---------------------------------------------------------------------------
+html body span.react-resizable-handle,
+html body .react-resizable-handle {
+  border-color: var(--sn-border-strong) !important;
+}
+
+html body .ace_editor .ace_cursor {
+  border-left-color: var(--sn-accent) !important;
+  color: var(--sn-accent) !important;
+}
+
+html body .ace_editor .ace_constant,
+html body .ace_editor .ace_constant.ace_numeric {
+  color: var(--sn-info) !important;
+}
+
+html body .ace_editor .ace_variable,
+html body .ace_editor .ace_identifier {
+  color: var(--sn-text) !important;
+}
+
+html body .ace_editor .ace_string {
+  color: var(--sn-success) !important;
+}
+
+html body .ace_editor .ace_comment {
+  color: var(--sn-text-muted) !important;
+}
+
+// ---------------------------------------------------------------------------
+// Fourth pass: dashboard widgets and Plotly toolbar
+// ---------------------------------------------------------------------------
+html body .widget-wrapper .widget-footer,
+html body .widget-wrapper .widget-footer *,
+html body .widget-wrapper .small.hidden-print,
+html body .widget-wrapper .small.hidden-print * {
+  color: var(--sn-text-muted);
+}
+
+html body .widget-wrapper .t-header .label,
+html body .widget-wrapper .t-header button,
+html body .widget-wrapper .t-header .plain-button {
+  color: var(--sn-text-2) !important;
+}
+
+html body .widget-wrapper .btn-transparent {
+  background: transparent;
+  border-color: transparent;
+  color: var(--sn-text-2);
+}
+
+// Visualization name chip in dashboard widget headers
+html body .widget-wrapper .t-header .label.label-default,
+html body .widget-wrapper .label.label-default {
+  background: var(--sn-accent-soft);
+  border: 1px solid var(--sn-accent-line);
+  color: var(--sn-accent-ink) !important;
+}
+
+// ---------------------------------------------------------------------------
+// Fifth pass: non-chart visualizations (table, details, pivot, box plot, sankey)
+// ---------------------------------------------------------------------------
+html body .table-visualization-container {
+  .table-visualization-heading,
+  .ant-table-thead > tr > th,
+  .ant-table-thead > tr > th.ant-table-column-has-sorters {
+    background: var(--sn-surface-2) !important;
+    color: var(--sn-text-2) !important;
+  }
+
+  table,
+  .ant-table,
+  .ant-table-container {
+    background: transparent;
+  }
+
+  .ant-table-cell,
+  .ant-table-cell a {
+    color: var(--sn-text);
+  }
+}
+
+html body .details-viz {
+  table,
+  .ant-descriptions-view,
+  .ant-descriptions-row,
+  .ant-descriptions-item-content {
+    background: transparent;
+    color: var(--sn-text);
+  }
+
+  .ant-descriptions-item-label {
+    background: var(--sn-surface-2);
+    color: var(--sn-text-2);
+  }
+
+  .ant-descriptions-view,
+  .ant-descriptions-row > th,
+  .ant-descriptions-row > td {
+    border-color: var(--sn-border);
+  }
+}
+
+html body .pivot-table-visualization-container {
+  color: var(--sn-text);
+
+  table.pvtUi,
+  table.pvtTable,
+  .pvtUi td,
+  .pvtTable td,
+  .pvtTable th,
+  .pvtAxisContainer,
+  .pvtVals,
+  .pvtRenderers,
+  .pvtDropdownValue,
+  .pvtDropdownMenu {
+    background: var(--sn-surface-2);
+    border-color: var(--sn-border-strong);
+    color: var(--sn-text);
+  }
+
+  .pvtTable thead tr th,
+  .pvtTable tbody tr th {
+    background: var(--sn-surface-3);
+    color: var(--sn-text);
+  }
+
+  .pvtTotal,
+  .pvtGrandTotal,
+  .pvtTotalLabel {
+    background: var(--sn-surface-3);
+    color: var(--sn-accent-ink);
+    font-weight: 700;
+  }
+
+  .pvtAttr {
+    background: var(--sn-accent-soft);
+    border-color: var(--sn-accent-line);
+    color: var(--sn-accent-ink);
+  }
+
+  select,
+  input {
+    background: var(--sn-surface-3);
+    border: 1px solid var(--sn-border-strong);
+    color: var(--sn-text);
+  }
+
+  .pvtFilterBox {
+    background: var(--sn-surface-2);
+    border-color: var(--sn-border-strong);
+    color: var(--sn-text);
+  }
+}
+
+html body .sankey text,
+html body .sankey .node text {
+  fill: var(--sn-text) !important;
+}
+
+html body .box-plot-deprecated-visualization-container {
+  background: transparent;
+
+  svg,
+  svg rect.bg {
+    background: transparent;
+  }
+
+  .axis text,
+  text {
+    fill: var(--sn-text-2);
+  }
+
+  .axis path,
+  .axis line {
+    stroke: var(--sn-border-strong);
+  }
+}
+
+html body .cornelius-table th,
+html body .cornelius-table td.cornelius-people,
+html body .cornelius-container .cornelius-title {
+  color: var(--sn-text);
+}
+
+html body .th-title .visualization-name,
+html body .th-title a.query-link {
+  color: var(--sn-text) !important;
+}
+
+html body .details-viz .ant-descriptions-bordered .ant-descriptions-view,
+html body .details-viz .ant-descriptions-bordered .ant-descriptions-row,
+html body .details-viz .ant-descriptions-bordered .ant-descriptions-item-label,
+html body .details-viz .ant-descriptions-bordered .ant-descriptions-item-content {
+  border-color: var(--sn-border) !important;
+}

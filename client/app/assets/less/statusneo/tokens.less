@@ -1,0 +1,92 @@
+// ---------------------------------------------------------------------------
+// StatusNeo design tokens
+//
+// Every colour used by the themed UI comes from one of these CSS variables.
+// The active palette is selected by the `data-theme` attribute on <html>
+// ("dark" or "light"), which is set by the theme switcher.
+// ---------------------------------------------------------------------------
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --sn-bg: #060606;
+  --sn-bg-soft: #0c0c0c;
+  --sn-surface: #121212;
+  --sn-surface-2: #1a1a1a;
+  --sn-surface-3: #232323;
+  --sn-border: #2b2b2b;
+  --sn-border-strong: #3d3d3d;
+
+  --sn-text: #f4f3ec;
+  --sn-text-2: #bdbcb2;
+  --sn-text-muted: #85847a;
+
+  --sn-accent: #ffd60a;
+  --sn-accent-hover: #ffe45c;
+  --sn-accent-press: #e6c000;
+  --sn-accent-ink: #ffd60a; // accent colour when used for text / icons
+  --sn-accent-soft: rgba(255, 214, 10, 0.12);
+  --sn-accent-line: rgba(255, 214, 10, 0.35);
+  --sn-on-accent: #0a0a0a;
+
+  --sn-glow: 0 0 0 1px rgba(255, 214, 10, 0.35), 0 0 24px rgba(255, 214, 10, 0.18);
+  --sn-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+  --sn-grid-line: rgba(255, 214, 10, 0.06);
+
+  --sn-success: #3ddc97;
+  --sn-warning: #ffb020;
+  --sn-danger: #ff5c5c;
+  --sn-info: #5cc8ff;
+
+  --sn-code-bg: #0b0b0b;
+  --sn-selection: rgba(255, 214, 10, 0.28);
+  --sn-overlay: rgba(0, 0, 0, 0.72);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --sn-bg: #f5f4ec;
+  --sn-bg-soft: #efeee4;
+  --sn-surface: #ffffff;
+  --sn-surface-2: #f6f5ee;
+  --sn-surface-3: #ebe9dc;
+  --sn-border: #dedccc;
+  --sn-border-strong: #c4c1ac;
+
+  --sn-text: #11110e;
+  --sn-text-2: #46453b;
+  --sn-text-muted: #77766a;
+
+  --sn-accent: #ffd60a;
+  --sn-accent-hover: #ffe04a;
+  --sn-accent-press: #e8c100;
+  --sn-accent-ink: #7a5f00;
+  --sn-accent-soft: rgba(255, 214, 10, 0.22);
+  --sn-accent-line: rgba(160, 125, 0, 0.45);
+  --sn-on-accent: #0a0a0a;
+
+  --sn-glow: 0 0 0 1px rgba(160, 125, 0, 0.35), 0 8px 28px rgba(255, 214, 10, 0.28);
+  --sn-shadow: 0 10px 34px rgba(60, 50, 0, 0.12);
+  --sn-grid-line: rgba(80, 65, 0, 0.07);
+
+  --sn-success: #0f9d63;
+  --sn-warning: #b97600;
+  --sn-danger: #d93636;
+  --sn-info: #0e7fb8;
+
+  --sn-code-bg: #faf9f3;
+  --sn-selection: rgba(255, 214, 10, 0.55);
+  --sn-overlay: rgba(20, 18, 5, 0.55);
+}
+
+:root {
+  --sn-font-body: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --sn-font-display: "Orbitron", "Space Grotesk", sans-serif;
+  --sn-font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --sn-radius: 10px;
+  --sn-radius-sm: 6px;
+  --sn-radius-lg: 16px;
+  --sn-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

@@ -1,0 +1,189 @@
+// ---------------------------------------------------------------------------
+// Server rendered pages: login, setup, invite, password reset, errors
+// ---------------------------------------------------------------------------
+
+html,
+body {
+  min-height: 100%;
+  background: var(--sn-bg);
+}
+
+body.signed-out {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 32px 16px;
+  color: var(--sn-text);
+}
+
+.signed-out-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(800px 460px at 80% -10%, var(--sn-accent-soft), transparent 65%),
+    radial-gradient(600px 380px at 0% 100%, var(--sn-accent-soft), transparent 70%),
+    linear-gradient(var(--sn-grid-line) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, var(--sn-grid-line) 1px, transparent 1px) 0 0 / 56px 56px;
+}
+
+.signed-out-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.signed-out .header {
+  margin-top: 0;
+  text-align: center;
+}
+
+.signed-out-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--sn-text);
+
+  .sn-mark {
+    flex: none;
+    overflow: visible;
+  }
+
+  .sn-mark-hex,
+  .sn-mark-n {
+    stroke: var(--sn-accent);
+  }
+
+  .sn-mark-dot {
+    fill: var(--sn-accent);
+  }
+
+  .sn-logo-word {
+    font-family: var(--sn-font-display);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--sn-text);
+  }
+
+  .sn-logo-accent {
+    color: var(--sn-accent-ink);
+  }
+}
+
+.signed-out-title {
+  margin: 22px 0 24px;
+  font-family: var(--sn-font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.signed-out .fixed-width-page {
+  width: 460px;
+  max-width: 92vw;
+}
+
+.signed-out .tiled.bg-white {
+  padding: 30px;
+  border: 1px solid var(--sn-accent-line);
+  border-radius: 18px;
+  background: var(--sn-surface);
+  box-shadow: var(--sn-shadow), var(--sn-glow);
+}
+
+.signed-out .btn-block {
+  height: 44px;
+}
+
+.signed-out hr {
+  border-top: 1px solid var(--sn-border);
+}
+
+.signed-out .login-button {
+  background: var(--sn-surface-2);
+}
+
+.signed-out-back {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: 13px;
+}
+
+.signed-out-theme {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--sn-border-strong);
+  border-radius: 50%;
+  background: var(--sn-surface);
+  color: var(--sn-accent-ink);
+  cursor: pointer;
+  transition: border-color 200ms, box-shadow 200ms;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--sn-accent);
+    box-shadow: var(--sn-glow);
+  }
+
+  .icon-moon {
+    display: none;
+  }
+}
+
+:root[data-theme="light"] .signed-out-theme {
+  .icon-sun {
+    display: none;
+  }
+
+  .icon-moon {
+    display: inline;
+  }
+}
+
+.signed-out input[type="checkbox"] {
+  accent-color: var(--sn-accent);
+}
+
+// The stock stylesheet forces .bg-white with !important, so the override has
+// to be forced as well on these server rendered pages.
+html body.signed-out .bg-white,
+html body.signed-out .tiled.bg-white {
+  background-color: var(--sn-surface) !important;
+  color: var(--sn-text);
+}
+
+html body.signed-out .c-black,
+html body.signed-out h3,
+html body.signed-out h4,
+html body.signed-out label,
+html body.signed-out p {
+  color: var(--sn-text) !important;
+}
+
+html body.signed-out .text-muted,
+html body.signed-out small,
+html body.signed-out .help-block {
+  color: var(--sn-text-muted) !important;
+}
+
+html body.signed-out .signed-out-title {
+  color: var(--sn-text) !important;
+}
+
+html body.signed-out .signed-out-back a {
+  color: var(--sn-accent-ink);
+}
+
+html body.signed-out .alert {
+  color: var(--sn-text);
+}

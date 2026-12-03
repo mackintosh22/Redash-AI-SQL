@@ -1,0 +1,288 @@
+// ---------------------------------------------------------------------------
+// StatusNeo overrides for the legacy Bootstrap 3 based pieces of the UI
+// ---------------------------------------------------------------------------
+
+// Buttons ------------------------------------------------------------------
+html body .btn {
+  border-radius: var(--sn-radius-sm);
+  font-family: var(--sn-font-body);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: none;
+  transition: background 160ms, border-color 160ms, box-shadow 160ms, color 160ms, transform 120ms;
+}
+
+html body .btn-default,
+html body .btn-secondary {
+  background: var(--sn-surface);
+  border: 1px solid var(--sn-border-strong);
+  color: var(--sn-text);
+
+  &:hover,
+  &:focus,
+  &:active,
+  &.active {
+    background: var(--sn-surface-2);
+    border-color: var(--sn-accent);
+    color: var(--sn-accent-ink);
+    box-shadow: none;
+  }
+}
+
+html body .btn-primary,
+html body .btn-success,
+html body .btn-info {
+  background: var(--sn-accent);
+  border: 1px solid var(--sn-accent);
+  color: var(--sn-on-accent);
+
+  &:hover,
+  &:focus,
+  &:active,
+  &.active {
+    background: var(--sn-accent-hover);
+    border-color: var(--sn-accent-hover);
+    color: var(--sn-on-accent);
+    box-shadow: var(--sn-glow);
+  }
+}
+
+html body .btn-danger {
+  background: transparent;
+  border: 1px solid var(--sn-danger);
+  color: var(--sn-danger);
+
+  &:hover,
+  &:focus,
+  &:active {
+    background: var(--sn-danger);
+    border-color: var(--sn-danger);
+    color: #fff;
+  }
+}
+
+html body .btn-link {
+  color: var(--sn-accent-ink);
+  background: transparent;
+  border-color: transparent;
+}
+
+html body .btn[disabled],
+html body .btn.disabled {
+  opacity: 0.45;
+}
+
+// Forms --------------------------------------------------------------------
+html body .form-control,
+html body .input-group-addon {
+  background: var(--sn-surface-2);
+  border: 1px solid var(--sn-border-strong);
+  border-radius: var(--sn-radius-sm);
+  color: var(--sn-text);
+  box-shadow: none;
+  transition: border-color 160ms, box-shadow 160ms;
+
+  &::placeholder {
+    color: var(--sn-text-muted);
+  }
+
+  &:focus {
+    border-color: var(--sn-accent);
+    box-shadow: 0 0 0 3px var(--sn-accent-soft);
+  }
+
+  &[disabled],
+  &[readonly] {
+    background: var(--sn-surface-3);
+    color: var(--sn-text-muted);
+  }
+}
+
+html body label,
+html body .control-label {
+  color: var(--sn-text-2);
+  font-weight: 600;
+}
+
+// Tables -------------------------------------------------------------------
+html body .table {
+  color: var(--sn-text);
+
+  > thead > tr > th,
+  > tbody > tr > th,
+  > tbody > tr > td,
+  > tfoot > tr > td {
+    border-color: var(--sn-border);
+  }
+
+  > thead > tr > th {
+    background: var(--sn-surface-2);
+    color: var(--sn-text-2);
+  }
+}
+
+html body .table-striped > tbody > tr:nth-of-type(odd) {
+  background: var(--sn-surface-2);
+}
+
+html body .table-hover > tbody > tr:hover {
+  background: var(--sn-accent-soft);
+}
+
+// Alerts / labels / wells ----------------------------------------------------
+html body .alert {
+  border-radius: var(--sn-radius-sm);
+  border: 1px solid var(--sn-border-strong);
+  background: var(--sn-surface-2);
+  color: var(--sn-text);
+}
+
+html body .alert-danger {
+  border-color: var(--sn-danger);
+  color: var(--sn-danger);
+}
+
+html body .alert-success {
+  border-color: var(--sn-success);
+  color: var(--sn-success);
+}
+
+html body .alert-warning {
+  border-color: var(--sn-warning);
+  color: var(--sn-warning);
+}
+
+html body .alert-info {
+  border-color: var(--sn-info);
+  color: var(--sn-info);
+}
+
+html body .well,
+html body .panel,
+html body .panel-default,
+html body .list-group-item {
+  background: var(--sn-surface);
+  border: 1px solid var(--sn-border);
+  color: var(--sn-text);
+  box-shadow: none;
+}
+
+html body .panel-default > .panel-heading,
+html body .panel-footer {
+  background: var(--sn-surface-2);
+  border-color: var(--sn-border);
+  color: var(--sn-text);
+}
+
+html body .label {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+html body .label-default {
+  background: var(--sn-surface-3);
+  color: var(--sn-text-2);
+}
+
+html body .label-primary,
+html body .label-info {
+  background: var(--sn-accent);
+  color: var(--sn-on-accent);
+}
+
+html body .label-success {
+  background: var(--sn-success);
+  color: #06140e;
+}
+
+html body .label-warning {
+  background: var(--sn-warning);
+  color: #1a1100;
+}
+
+html body .label-danger {
+  background: var(--sn-danger);
+  color: #fff;
+}
+
+html body .badge {
+  background: var(--sn-accent);
+  color: var(--sn-on-accent);
+}
+
+// Dropdowns, nav tabs, breadcrumbs ----------------------------------------------
+html body .dropdown-menu {
+  background: var(--sn-surface-2);
+  border: 1px solid var(--sn-border-strong);
+  border-radius: var(--sn-radius-sm);
+  box-shadow: var(--sn-shadow);
+
+  > li > a {
+    color: var(--sn-text-2);
+
+    &:hover,
+    &:focus {
+      background: var(--sn-accent-soft);
+      color: var(--sn-accent-ink);
+    }
+  }
+
+  .divider {
+    background: var(--sn-border);
+  }
+}
+
+html body .nav-tabs {
+  border-color: var(--sn-border);
+
+  > li > a {
+    color: var(--sn-text-2);
+    border-radius: var(--sn-radius-sm) var(--sn-radius-sm) 0 0;
+
+    &:hover {
+      background: var(--sn-accent-soft);
+      border-color: transparent;
+    }
+  }
+
+  > li.active > a,
+  > li.active > a:hover,
+  > li.active > a:focus {
+    background: var(--sn-surface);
+    border-color: var(--sn-border);
+    border-bottom-color: transparent;
+    color: var(--sn-accent-ink);
+  }
+}
+
+html body .breadcrumb {
+  background: transparent;
+}
+
+html body .progress {
+  background: var(--sn-surface-3);
+  box-shadow: none;
+}
+
+html body .progress-bar {
+  background: var(--sn-accent);
+  color: var(--sn-on-accent);
+}
+
+html body .popover {
+  background: var(--sn-surface-2);
+  border: 1px solid var(--sn-border-strong);
+  color: var(--sn-text);
+
+  .popover-title {
+    background: var(--sn-surface-3);
+    border-color: var(--sn-border);
+    color: var(--sn-text);
+  }
+}
+
+html body .tooltip-inner {
+  background: var(--sn-surface-3);
+  color: var(--sn-text);
+  border: 1px solid var(--sn-border-strong);
+}

@@ -1,0 +1,144 @@
+// "Ask your question" panel above the query editor (uses the StatusNeo theme variables)
+
+.ask-english {
+  // keep its natural height: the page layout would otherwise stretch it to fill spare space
+  flex: 0 0 auto;
+  margin: 0 0 12px;
+  border: 1px solid var(--sn-accent-line);
+  border-radius: var(--sn-radius);
+  background: var(--sn-surface);
+  box-shadow: 0 0 0 1px transparent;
+  transition: box-shadow 200ms var(--sn-ease), border-color 200ms var(--sn-ease);
+
+  &:focus-within {
+    border-color: var(--sn-accent);
+    box-shadow: var(--sn-glow);
+  }
+
+  .ask-english-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 14px;
+    border: 0;
+    background: transparent;
+    color: var(--sn-text);
+    font-family: var(--sn-font-body);
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .ask-english-spark {
+    color: var(--sn-accent);
+    font-size: 16px;
+  }
+
+  .ask-english-title {
+    font-weight: 700;
+  }
+
+  .ask-english-badge {
+    padding: 1px 8px;
+    border: 1px solid var(--sn-accent-line);
+    border-radius: 999px;
+    background: var(--sn-accent-soft);
+    color: var(--sn-accent-ink);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .ask-english-hint {
+    flex: 1;
+    color: var(--sn-text-muted);
+    font-size: 12.5px;
+  }
+
+  .ask-english-chevron {
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border-right: 2px solid var(--sn-text-muted);
+    border-bottom: 2px solid var(--sn-text-muted);
+    transform: rotate(-45deg);
+    transition: transform 200ms var(--sn-ease);
+
+    &.open {
+      transform: rotate(45deg);
+    }
+  }
+
+  .ask-english-body,
+  .ask-english-notice {
+    padding: 0 14px 14px;
+  }
+
+  .ask-english-notice {
+    padding-top: 2px;
+    color: var(--sn-text-2);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .ask-english-input-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    .ask-english-input {
+      flex: 1;
+      font-size: 14px;
+    }
+
+    .ask-english-generate {
+      flex: none;
+      height: 32px;
+    }
+  }
+
+  .ask-english-error {
+    margin-top: 10px;
+  }
+
+  .ask-english-review {
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px dashed var(--sn-accent-line);
+    border-radius: var(--sn-radius-sm);
+    background: var(--sn-surface-2);
+
+    .ask-english-review-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 12px;
+      margin-bottom: 8px;
+
+      strong {
+        color: var(--sn-text);
+      }
+
+      span {
+        color: var(--sn-text-muted);
+        font-size: 12.5px;
+      }
+    }
+
+    .ask-english-sql {
+      font-family: var(--sn-font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      background: var(--sn-code-bg);
+    }
+
+    .ask-english-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+  }
+}
